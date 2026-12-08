@@ -7,36 +7,101 @@
 *-------------------------------------------------
 
 
+*------------------------------------------------------------------
+* Village-name normalisation.
+* Applied to BOTH files before they are keyed against each other. Spelling and
+* spacing vary across the survey and game exports (trailing blanks, non-breaking
+* spaces, "Cata-An"/"Cata-an", "Talotu-an"/"Taloto-an", "Paloc Bigque",
+* "Maliog-liog"), so the village string is only a usable key once normalised.
+*------------------------------------------------------------------
+capture program drop _norm_village
+program define _norm_village
+    replace village = strtrim(village)
+    replace village = subinstr(village, char(160), " ", .)
+    replace village = "Talotoan"    if village=="Talotu-an" | village=="Taloto-an"
+    replace village = "Paloc Bique" if village=="Paloc Bigque"
+    replace village = "Maliogliog"  if village == "Maliog-liog"
+    replace village = "Cata-an"     if village == "Cata-An"
+end
+
+*------------------------------------------------------------------
+* Prepare the game side for a keyed merge.
+*------------------------------------------------------------------
+* The survey and game files are merged on (village, unified_pl_id), which is
+* unique on each side. survey_clean holds 441 participant records and
+* game_wide 440 (one respondent completed the survey but has no game record).
+* Expected outcome: 440 matched, 1 survey-only record dropped, and all 88
+* village x arm cells contain exactly 5 participants.
+*------------------------------------------------------------------
+use "$working_ANALYSIS\processed\game_wide", clear
+_norm_village
+isid village unified_pl_id                 // key must be unique on the game side
+tempfile GAME_KEYED
+save `GAME_KEYED', replace
+
+
 ** Load cleaned survey data
 use "$working_ANALYSIS\processed\survey_clean", clear
 *get rid of surveys by respondents that did not participate in the game
 drop if sample==1
 
-*generate unique participant identifier
 rename particip_no unified_pl_id
-sort village unified_pl_id
-gen unique_id = [_n]
+_norm_village
 
-*------------------------------------------------------------
-* Clean up spelling and spacing in village names
-*------------------------------------------------------------
-replace village = strtrim(village)
-replace village = subinstr(village, char(160), " ", .)
-replace village = "Talotoan"    if village=="Talotu-an" | village=="Taloto-an"
-replace village = "Paloc Bique" if village=="Paloc Bigque"
-replace village = "Maliogliog" if village == "Maliog-liog"
-replace village = "Cata-an" if village == "Cata-An"
+* A record with no participant number cannot be linked to a game record. Under
+* the old positional merge such rows still consumed a row slot and shifted every
+* record after them; they are now removed explicitly, with the count logged.
+qui count if missing(unified_pl_id) | missing(village) | village == ""
+if r(N) > 0 {
+    di as txt ">>> survey records with an incomplete link key (dropped): " r(N)
+    drop if missing(unified_pl_id) | missing(village) | village == ""
+}
+isid village unified_pl_id                 // key must be unique on the survey side
 
 
 *------------
 ***MERGING***
 *------------
-merge 1:1 unique_id using  "$working_ANALYSIS\processed\game_wide"
+merge 1:1 village unified_pl_id using `GAME_KEYED'
+
+* Survey respondents with no game record are not experimental participants and
+* must not be carried forward: with a positional key they became phantom group
+* members. Dropped explicitly, with the count reported in the log.
+qui count if _merge == 1
+di as txt ">>> survey records without a game record (dropped): " r(N)
+qui count if _merge == 2
+if r(N) > 0 {
+    di as error ">>> `r(N)' game records have no survey record -- investigate before proceeding."
+}
+keep if _merge == 3
 drop _merge
+
+*generate unique participant identifier (post-merge, so it is never a merge key)
+* game_wide carries a legacy positional `unique_id` from 02_clean_game.do; it is
+* no longer a key and is discarded so it cannot be mistaken for one.
+cap drop unique_id
+sort village unified_pl_id
+gen unique_id = [_n]
+lab var unique_id "Participant row identifier (assigned after the keyed merge)"
 
 
 *unique group identifier
 egen group_id = group(village treatment)
+
+*------------------------------------------------------------------
+* Guard: the design is 5 fishers per group, one group per arm per village.
+* This assertion is what the positional merge silently violated.
+*------------------------------------------------------------------
+preserve
+contract village treatment, freq(_ncell)
+qui count if _ncell != 5
+if r(N) > 0 {
+    di as error ">>> `r(N)' village x arm cell(s) do not contain exactly 5 participants:"
+    list village treatment _ncell if _ncell != 5, noobs
+    di as error ">>> Expected 5 per cell. Check the survey/game linkage before continuing."
+}
+else di as txt ">>> Group-size check passed: every village x arm cell holds exactly 5 participants."
+restore
 
 *------------------------------------------------------------------
 * Derived variables for analysis (moved from 04_main_analysis.do
@@ -344,7 +409,7 @@ replace destructive_choice = 1 if (_pl_area_choice==1 | _pl_effort_choice==1)
 lab var destructive_choice "Destructive behavior"
 
 gen destructive_choice100 = destructive_choice * 100
-lab var destructive_choice100 "Non-compliance Rate"
+lab var destructive_choice100 "Destructive extraction rate"
 
 * Group-level destructive-behavior indicators used in S26 (rule-change vote)
 * logit. destructive_choice_group = 1 if any group member defected this round;
@@ -378,19 +443,42 @@ gen individ_rule_change_call = 0
 replace individ_rule_change_call = 1 if _pl_oper_rule_chg_chc==1 | _pl_cons_rule_chg_chc==1 | _pl_rule_chg_chc==1
 lab var individ_rule_change_call "Voted for rule change"
 
-* Enforcement-regime classification (3-level): Coherent (monitoring AND
-* fines), Voluntary (neither), or Incoherent (one but not both).
-gen enforcement_type = .
-replace enforcement_type = 1 if _gr_monitoring_rule >  1 & _gr_fines_rule >  1
-replace enforcement_type = 2 if _gr_monitoring_rule == 1 & _gr_fines_rule == 1
-replace enforcement_type = 3 if _gr_monitoring_rule >  1 & _gr_fines_rule == 1
-replace enforcement_type = 3 if _gr_monitoring_rule == 1 & _gr_fines_rule >  1
-label define enforcement_lbl ///
-    1 "{it:Coherent (M+F)}" ///
-    2 "{it:Voluntary (None)}" ///
-    3 "{it:Incoherent (M or F)}", replace
-label values enforcement_type enforcement_lbl
-lab var enforcement_type "Enforcement regime"
+*-----------------------------------------------------------------------------
+* Enforcement variables.
+*
+*   - Identity-level violation reports require that the group adopted
+*     monitoring. Without monitoring a player learns only that someone
+*     violated, never who, so peer punishment cannot be aimed at a violator.
+*   - The fine is levied only when monitoring is in place
+*     (set_payoffs_after_monitoring in the oTree app). A fine without
+*     monitoring is therefore never levied.
+*   - Detection also requires a substantive extraction rule: "Detection can
+*     occur only when restrictive rules related to the area and/or methods are
+*     in place." enf_functional captures that.
+*
+* Monitoring adoption is therefore the operative enforcement margin.
+*-----------------------------------------------------------------------------
+gen byte enf_monitoring = (_gr_monitoring_rule > 1) if !missing(_gr_monitoring_rule)
+lab def enf_mon_lbl 0 "No monitoring" 1 "Monitoring adopted", replace
+label values enf_monitoring enf_mon_lbl
+lab var enf_monitoring "Monitoring adopted"
+
+gen byte enf_fine = (_gr_fines_rule > 1) if !missing(_gr_fines_rule)
+lab def enf_fine_lbl 0 "No formal fine" 1 "Formal fine", replace
+label values enf_fine enf_fine_lbl
+lab var enf_fine "Formal fine adopted"
+
+* A substantive extraction rule must exist for anything to be detected.
+gen byte enf_rule_exists = (_gr_area_rule == 1 | _gr_effort_rule == 1) ///
+    if !missing(_gr_area_rule) & !missing(_gr_effort_rule)
+lab var enf_rule_exists "Area and/or method rule in place"
+
+* Functional enforcement = something can actually be detected and attributed.
+gen byte enf_functional = (enf_monitoring == 1 & enf_rule_exists == 1) ///
+    if !missing(enf_monitoring) & !missing(enf_rule_exists)
+lab def enf_func_lbl 0 "No functional enforcement" 1 "Functional enforcement", replace
+label values enf_functional enf_func_lbl
+lab var enf_functional "Functional enforcement (monitoring + a rule to enforce)"
 
 * Within-T3 partition: weak vs strong area+effort rules
 gen weak_MPA = 1

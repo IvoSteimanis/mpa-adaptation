@@ -1,0 +1,13 @@
+round_number,leader_decides,destructive_choice100,prob_low100
+13,Majority vote,5,35.357143
+14,Majority vote,4.2857141,34.82143
+15,Majority vote,6.4285712,36.607143
+16,Majority vote,5.7142859,35.357143
+17,Majority vote,8.5714283,38.928574
+18,Majority vote,18.571428,50.714287
+13,Leader decides,0,30.000002
+14,Leader decides,4.2857141,34.285717
+15,Leader decides,1.4285715,31.07143
+16,Leader decides,1.4285715,31.428574
+17,Leader decides,0,30.000002
+18,Leader decides,0,30.000002

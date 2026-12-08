@@ -23,7 +23,11 @@ net install colrspace, replace from("https://raw.githubusercontent.com/benjann/c
 
 
 * Install packages from SSC
-foreach p in betterbar catplot cibar coefplot combomarginsplot distplot dropmiss estout grstyle kobo2stata moss mylabels outreg2 schemepack shp2dta spider spmap stripplot winsor2 {
+* NOTE 2026-07-29: ftools, reghdfe, ritest, rwolf and psacalc were missing from
+* this list although 06_revision_analysis.do depends on all five. They were
+* resolving against the author's global ado path, so the deposited package could
+* not reproduce any rev_* table on a clean machine. ftools must precede reghdfe.
+foreach p in betterbar catplot cibar coefplot combomarginsplot distplot dropmiss estout ftools grstyle kobo2stata moss mylabels outreg2 psacalc reghdfe ritest rwolf schemepack shp2dta spider spmap stripplot winsor2 {
 	local ltr = substr(`"`p'"',1,1)
 	qui net from "http://fmwww.bc.edu/repec/bocode/`ltr'"
 	net install `p', replace

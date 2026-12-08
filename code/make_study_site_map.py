@@ -1,17 +1,9 @@
 """
-Build the study-site map (revised) per 2026-05-05 user spec.
-
-Switches from geopandas+custom geojson (v2) to cartopy + Natural Earth shapefiles.
-Uses hardcoded coordinates so the figure is self-contained and reproducible without
-the spatial-join intermediate file. Adds an ocean fill (was missing in v2) and uses
-shape (circle vs diamond) to disambiguate the two village classes alongside color.
+Study-site map (SI Fig. S1): cartopy + Natural Earth, hardcoded village-centroid
+coordinates (one-decimal resolution), so the figure needs no spatial input file.
 
 Output:
-  - Analysis/STATA/results/figures/fig_study_sites_map.png  (raster, 600 dpi)
-
-(Renamed 2026-05-07 from figure8_revised.png to match the semantic-naming
-convention; Python-side rename only — the v2 outputs in figure8_study_sites.*
-are left untouched for diffing.)
+  - results/si/figures/fig_study_sites_map.png  (600 dpi)
 """
 
 from pathlib import Path
@@ -25,19 +17,18 @@ from matplotlib.patches import Polygon, Rectangle
 # Resolve paths relative to this script (replication_package/code/...)
 HERE = Path(__file__).resolve()
 REPO_DIR = HERE.parents[1]                      # replication_package/
-OUT_DIR = REPO_DIR / "results" / "main" / "figures"
+OUT_DIR = REPO_DIR / "results" / "si" / "figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 OUT_PNG = OUT_DIR / "fig_study_sites_map.png"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# Real coordinates from quality_reports/intermediate/figureS1_village_lookup.csv
-# (spatial join of village_level_data.dta against muncoord.dta).
+# Village-centroid coordinates (spatial join of the village list against
+# municipality coordinates).
 # Three classes:
 #   * mpa_exp (n=18)     — MPA village, in longitudinal panel + experimental analysis
 #   * nonmpa_exp (n=3)   — non-MPA village, in longitudinal panel + experimental analysis
 #   * panel_only (n=1)   — MPA village in panel survey only; dropped from experimental
 #                          analysis because the session was played twice and the first
-#                          session's data was lost (Batonan-Sur — see 04_main_analysis.do:40)
+#                          session's data was lost (Batonan-Sur)
 # Total = 22 villages = longitudinal panel; 21 of those are in the experimental sample.
 mpa_exp = {
     "San Roque":     (121.9931, 11.8265),

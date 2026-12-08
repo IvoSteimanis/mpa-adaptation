@@ -1,0 +1,27 @@
+section,quantity,value,note
+S13,"Flexible x P3, group FE (pp)",4.621489621489604,destructive extraction
+S13,"Open x P3, group FE (pp)",4.761904761904764,destructive extraction
+S14,Registered melogit: Flexible odds ratio,1.03611031214296,all rounds
+S14,Registered melogit: Open odds ratio,.5734900333498125,all rounds
+S14,"Registered estimator, Flexible x P3 log-odds",1.267134994073341,melogit DiD
+S14,"Registered estimator, Open x P3 log-odds",1.669383045016503,melogit DiD
+S15,Leader x endphase x shock (pp),-3.681530075077585,T3+T4; tests 'especially under shock'
+S15,Leader x endphase x shock SE,3.626257651160349,cluster(group_id)
+S15,"Leader x endphase, Phase 2 base (pp)",-6.344349842106705,end-of-phase effect absent the shock
+S16,"Constrained x P3, drop r18 (pp)",1.492063492063471,"four-arm, village FE"
+S16,"Flexible x P3, drop r18 (pp)",3.021367521367496,"four-arm, village FE"
+S16,"Flexible x P3, drop r18 SE",2.149091713190903,cluster(group_id)
+S16,"Open x P3, drop r18 (pp)",3.20634920634917,"four-arm, village FE"
+S17,Winsorization applied,1,"age and hh_size, p95"
+S17,"Open x P3, raw controls (pp)",4.761904761904744,main specification
+S17,"Open x P3, p95 controls (pp)",4.761904761904756,registered winsorization
+S17,"Winsorization shift, Open (pp)",1.15463194561e-14,absolute change
+S19,Joint F: strictness (4 coefs),1.247104758443945,"p=0.3005 arm FE, village FE, cluster(group_id)"
+S19,"Less strict x P3, coef",-.7420801950878615,"ref = Same as blueprint, arm FE"
+S19,"Less strict x P3, SE",2.489954372618434,
+S19,"More strict x P3, coef",-3.012725579514601,"ref = Same as blueprint, arm FE"
+S19,"More strict x P3, SE",2.422723985010577,
+S19,S19 groups,63,clusters
+S19,"Monitoring x P3 (arm FE), coef",.9248478040310267,"arm FE, village FE, cluster(group_id)"
+S19,"Monitoring x P3 (arm FE), SE",2.217964589086604,
+S19,Joint F: all rule dims x P3 (3 coefs),1.378625773913198,"p=0.2576 monitoring + fine + extraction rules, arm FE"

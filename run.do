@@ -56,8 +56,9 @@ di "OS:            `c(os)' `c(osdtl)'"
 di "Machine type:  `c(machine_type)'"
 
 
-*   Analyses were run on Windows 11 using Stata 19 (StataNow19 / StataBE-64).
-version 19              // Required for mixed / reghdfe / coefplot syntax used downstream
+*   Analyses were run on Windows 11 using Stata 16.1 MP (StataMP-64). The code
+*   uses no syntax newer than Stata 16.
+version 16.1            // Required for mixed / reghdfe / coefplot syntax used downstream
 
 * Reproducibility: fix the RNG seed AND the sort seed for the whole session so
 * results do not depend on session state. Several steps use order-sensitive
@@ -203,15 +204,64 @@ else {
 do "$working_ANALYSIS/code/02_clean_game.do"
 do "$working_ANALYSIS/code/03_merge_reshape.do"
 
-* Main paper figures and tables
+* Longitudinal village panel: SI figure on enforcement participation
 do "$working_ANALYSIS/code/04_main_analysis.do"
 
-* Supplementary information tables, figures, and robustness checks
+* SI descriptive figures and tables (balance, trajectories, earnings,
+* perceptions, rule revision, punishment, survey enforcement predictors)
 do "$working_ANALYSIS/code/05_suppl_analysis.do"
+
+* Primary specification and SI analyses (village fixed effects, ANCOVA,
+* pairwise contrasts, Phase-1 and Phase-2 comparisons, pre-trends, endgame
+* checks, preregistered specification, sample robustness, discussion frequency).
+* Every scalar it reports is written to results/si/tables/rev_scalars.csv.
+do "$working_ANALYSIS/code/06_revision_analysis.do"
+
+* Confidence intervals for every coefficient quoted in the manuscript, written
+* straight from r(table) rather than parsed out of the log.
+do "$working_ANALYSIS/code/06b_manuscript_cis.do"
+
+* Estimator comparison: the headline does not depend on multilevel-versus-fixed
+* effects. Also reports the variance decomposition the FE models discard.
+do "$working_ANALYSIS/code/06c_estimator_comparison.do"
+
+* Tidy CSV exports for the R figure layer. Stata cleans and estimates, R
+* visualises, Python draws the study-site map.
+do "$working_ANALYSIS/code/08_figure_data.do"
+
+*-------------------------------------------------------------------------
+* R figures. Rscript must be on PATH; each call is guarded so a missing R
+* installation degrades to a warning rather than stopping the run.
+*-------------------------------------------------------------------------
+local RFIGS "fig_field_trajectories fig_main_results fig_endgame_and_regimes"
+* In batch mode (`StataMP-64 -b do run.do`) Stata does not shell out: every
+* call below answers "request ignored because of batch mode" with `_rc` 0, and a
+* stale .png from an earlier run would satisfy an existence check.
+*
+* The R figures are produced by run_figures.ps1 (Windows) / run_figures.sh,
+* which run this same list outside Stata. run.do still attempts them for the
+* interactive case, then checks and reports honestly.
+local rmissing 0
+foreach f of local RFIGS {
+    di _n "R figure: `f'"
+    cap noisily shell Rscript "$working_ANALYSIS/code/`f'.R"
+    capture confirm file "$working_ANALYSIS/results/main/figures/`f'.png"
+    if _rc local rmissing = `rmissing' + 1
+}
+if `rmissing' > 0 {
+    di as error _n "`rmissing' R figure(s) have no .png on disk."
+}
+di as txt _n "{hline 70}"
+di as txt "R FIGURES: if the lines above read 'request ignored because of batch"
+di as txt "mode', NOTHING was regenerated here. Run run_figures.ps1 (or .sh) to"
+di as txt "produce them, then re-check with code/check_figures_distinct.py."
+di as txt "{hline 70}"
+
 
 
 * End log
 di "End date and time: $S_DATE $S_TIME"
+di "RUN_DO_COMPLETE"
 log close
  
  
