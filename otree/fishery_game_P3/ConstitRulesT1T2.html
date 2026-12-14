@@ -1,0 +1,28 @@
+{{ block title }}
+    Fishery Game: Period 3/3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+
+<h3>
+    <center>Pagsulondan sang konseho</center>
+</h3>
+<br>
+<img  src="{{ static 'global/majority.png' }}" id="responsive-symb" >
+<br><br>
+<style>
+        #responsive-symb {  width: 150px;  height: auto; }
+</style>
+
+<p><h4>Paghimo sang desisyon: <b>Ginpili sang kadam-an</b>.</h4></p>
+<p><h5>Ang opsyon ginabaton kung may 3 sa 5 nga partisipante nga nag boto para dira.</h5></p></p>
+<br>
+
+<h4>Limitasyon sang termino sang leader: <b>6 rounds</b>.</h4>
+<p><h5>Ang leader maga pabilin sa posisyon sa 6 ka rounds.</h5></p>
+
+{{ next_button }}
+
+{{ endblock }}
+
+

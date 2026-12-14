@@ -1,0 +1,20 @@
+{% block global_styles  %}
+<style>
+        #responsive-symb {  width: 40px;  height: auto; }
+</style>
+{% endblock %}
+
+{{ block title }}
+Social feedback: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+    <h4>Kabilogan nga kita: {{ participant.payoff }}</h4>
+<br>
+
+<p><h4>Palihug pili kung kay sin-o nga manug hampang mo e hatag ang <img src="{{ static 'fishery_game_P1/thumbs_down.png' }}" id="responsive-symb"/>  ...</h4></p>
+        <h5>{{ formfields }}</h5>
+
+    {{ next_button }}
+{{ endblock }}
+
+

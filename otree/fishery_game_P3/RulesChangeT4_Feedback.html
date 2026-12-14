@@ -1,0 +1,23 @@
+{{ block title }}
+    Fishery Game: Period 3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+<h4><u>Pag-ilis sang pagsulondan</u></h4>
+<p><h5>
+    Ang kadam-an nagpili para <b>{{ group.field_display('rule_voting') }}</b>
+    {{ if not group.rule_voting }}
+        <p>
+            <br>Subong ikaw makapadayun sa pagpangisda.
+        </p>
+    {{ else }}
+        <p>
+            <br>Palihog hatag sang imo tablet sa assistant kag sunda ang iya instraksyon.
+        </p>
+    {{ endif }}
+</h5></p>
+
+{{ next_button }}
+
+
+{{ endblock }}

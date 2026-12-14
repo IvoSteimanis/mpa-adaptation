@@ -1,0 +1,64 @@
+{% block global_styles  %}
+<style>
+        #responsive-symb {  width: 40px;  height: auto; }
+        p.big {line-height: 1.5;}
+</style>
+{% endblock %}
+
+{{ block title }}
+ Resulta: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+
+    <table class="table-condensed" style="width:600px; margin-top:-20px;">
+        <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+        <tr><h3>Ang imo desisyon sa pagpangisda</h3></tr>
+        {{ if player.area_choice == 0 }}
+        <tr><td><h5>Ang imo gin pangisdaan: </h5></td><td><h5><p class="big"><mark style="color: orange; background-color: white"> {{ player.field_display('area_choice') }}</mark></p></h5></td></tr>
+            {{ else }}
+        <tr><td><h5>Ang imo gin pangisdaan: </h5></td><td><h5><p class="big"><mark style="color: purple; background-color: white"> {{ player.field_display('area_choice') }}</mark></p></h5></td></tr>
+        {{ endif }}
+        {{ if player.effort_choice == 0 }}
+        <tr><td><h5>Ang imo gin gamit: </h5></td><td><h5><mark style="color: darkblue; background-color: white"> {{ player.field_display('effort_choice') }}</mark></h5></td></tr>
+            {{ else }}
+        <tr><td><h5>Ang imo gin gamit: </h5></td><td><h5><mark style="color: darkred; background-color: white"> {{ player.field_display('effort_choice') }}</mark></h5></td></tr>
+        {{ endif }}
+        {{ if group.monitoring_rule > 1 }}
+        <tr><td><h5>Kita sa pagpangisda pagkatapos sang pagbantay: </h5></td><td><h5><b> {{ player.payoff_before_punishment }}</b></h5></td></tr>
+        {{ else }}
+        <tr><td><h5>Kita halin sa pagpangisda: </h5></td><td><h5><b> {{ player.payoff_before_punishment }}</b></h5></td></tr>
+        {{ endif }}
+    </table>
+
+
+
+    </table>
+<br>
+
+    <table class="table-condensed" style="width:600px; margin-top:-20px;">
+        <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+        <tr><h3>Estado sang lugar nga gina pangisdaan</h3></tr>
+        <tr><td><h5><p class="big">May ara bala nag sulod sa<mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark>?</p></h5></td><td><h5>{{ group.field_display('someone_entered') }}</h5></td></tr>
+        <tr><td><h5><p class="big">May ara bala nag gamit sang<mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark>?</p></h5></td><td><h5>{{ group.field_display('someone_high_effort') }}</h5></td></tr>
+        <tr><td><h5>Nauli-an?</h5></td><td><h5>{{ group.field_display('area_recovered_combined') }}</h5></td></tr>
+        <tr><td><h5>Pagbaylo sang kadamuon sang isda?</h5></td><td><h5>{{ group.field_display('change') }}</h5></td></tr>
+        <tr><td><h5><b>Estado subong:</b></h5></td><td><b><h5>{{ group.field_display('low_state') }}</h5></b></td></tr>
+    </table>
+<br>
+
+    <table class="table-condensed" style="width:500px; margin-top:-20px;">
+        <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+        <tr><h3>Pagbuhin kag reaksyon</h3></tr>
+        <tr><td><h5>Ang imo kita nag buhin sang: <img src="{{ static 'global/peso_punish.png' }}" id="responsive-symb"/></h5></td><td><h5>PHP{{ player.punishment_received }}</h5></td></tr>
+        <tr><td><h5>Ang imo gin hatag para mabuhinan ang kita sang iban: <img src="{{ static 'global/peso_punish.png' }}" id="responsive-symb"/></h5></td><td><h5>PHP{{ player.cost_of_punishing }}</h5></td></tr>
+        <tr><td><h5>Ang imo gin baton <img src="{{ static 'fishery_game_P1/thumbs_down.png' }}" id="responsive-symb"/> sang iban:</h5></td><td><h5>{{ player.sum_smileys_down_received }}</h5></td></tr>
+        <tr><td><h5>Ang imo gin padala <img src="{{ static 'fishery_game_P1/thumbs_down.png' }}" id="responsive-symb"/> sa iban:</h5></td><td><h5>{{ player.sum_smileys_down_sent }}</h5></td></tr>
+    </table>
+<br>
+        <h3>Kabilogan nga kita subong: {{ participant.payoff }}</h3>
+<br>
+
+    {{ next_button }}
+{{ endblock }}
+
+

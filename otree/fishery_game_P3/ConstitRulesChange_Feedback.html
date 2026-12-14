@@ -1,0 +1,23 @@
+{{ block title }}
+    Fishery Game: Period 3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+<h4><u>Pagsulondan sang konseho</u></h4>
+<p><h5>
+    Ang kadam-an nagpili para <b>{{ group.field_display('constit_rule_voting') }}</b>
+    {{ if not group.constit_rule_voting }}
+        <p>
+            <br>Subong ikaw makapadayun.
+        </p>
+    {{ else }}
+        <p>
+            <br>Palihug pili sang desisyon sa masunod nga page..
+        </p>
+    {{ endif }}
+</h5></p>
+
+{{ next_button }}
+
+
+{{ endblock }}

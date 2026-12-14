@@ -1,0 +1,19 @@
+{{ block title }}
+Pagbuhin sang kwarta: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+    <h4>Kabilogan nga kita: {{ participant.payoff }}</h4>
+<br>
+    <h5><li>Ikaw maka hatag asta sa {{ participant.payoff }} para mabuhinan ang kita sang iban nga manug hampang.</li>
+    <li>Sa kada 1 peso mo nga e hatag mabuhinan ang kita sang iban nga manug hampang, ang kita sang iban nga manug hampang mabuhinan  sang 2 pesos.</li></h5>
+
+<p><h4>Palihug pili sang kantidad sa peso <img  src="{{ static 'global/peso_punish.png' }}" id="responsive-symb" > nga imo gusto nga ihatag para mabuhinan ang kita ...</h4></p>
+
+    <h5>{{ formfields }}</h5>
+<style>
+        #responsive-symb {  width: 80px;  height: auto; }
+</style>
+    {{ next_button }}
+{{ endblock }}
+
+

@@ -1,0 +1,108 @@
+{{ block title }}
+    Fishery Game: Period 2/3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+<h4>
+    <center> Pagsulondan sa pagpangisda</center>
+    <p><center>Page 2/3
+    <p>
+    <h5>Kung nakapili na ang kadam-an, ma padayun ka sa sunod nga page.</h5>
+    </p>
+    </center></p>
+</h4>
+<table class="table table-striped">
+    <tr>
+        <th colspan="3"><center>Lebel sang pagbantay<p><img src="{{ static 'global/binoculars_1.png' }}" width="150px"/></p></center></th>
+    </tr>
+    <tr>
+        <td>
+            Opsyon 1. &nbsp;&nbsp;
+        </td>
+        <td>
+            <b>Wala sang nagabantay</b>: <br>Wala sang may naga bantay sa nag lapas sang pagsulondan.
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Opsyon 2.
+        </td>
+        <td>
+            <b>Nubo (1:5)</b>: <br>Imo makita kung sin-o ang nag lapas sa pagsulondan. Probabilidad nga mabal-an - <b>1/5</b>.
+            <br>Magabayad ka sang PHP 2.00 kada round. </p>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Opsyon 3.
+        </td>
+        <td>
+            <b>Mataas (3:5)</b>: <br>Imo makita kung sin-o ang nag lapas sa pagsulondan. Probabilidad nga mabal-an - <b>3/5</b>.
+            <br>Magabayad ka sang PHP 8.00 kada round. </p>
+        </td>
+    </tr>
+</table>
+
+<table class="table table-striped">
+    <tr>
+        <th>Lebel sang pagbantay</th>
+        <th>Akon gin pili</th>
+        <th>Mga nag pili</th>
+    </tr>
+    {{ for choice in C.CHOICES_MONITORING }}
+    <tr>
+        <th>Opsyon {{ choice }}</th>
+        <td>
+            <input type="radio" name="my-vote" value="{{ choice }}" id="radio-{{ choice }}" onclick="vote(this)">
+        </td>
+        <td>
+            <ul id="votes-for-{{ choice }}" class="clear-on-redraw"></ul>
+        </td>
+    </tr>
+    {{ endfor }}
+</table>
+<h4>Wala pa naka pili nga manug pangisda</h4>
+<ul id="undecided" class="clear-on-redraw"></ul>
+
+<script>
+    let redrawableNodes = document.getElementsByClassName('clear-on-redraw');
+
+    function vote(btn) {
+        liveSend({vote: parseInt(btn.value)});
+    }
+
+    function liveRecv(data) {
+        if ('finished' in data) {
+            document.getElementById('form').submit();
+        }
+
+        if ('votes' in data) {
+            for (let ele of redrawableNodes) {
+                ele.innerHTML = '';
+            }
+            for (let [id_in_group, vote] of data.votes) {
+                let playerName = `Manug pangisda ${id_in_group}`;
+                let isMe = id_in_group === js_vars.my_id;
+                let isNull = vote === null;
+                if (isMe) {
+                    playerName += ' (me)';
+                    if (!isNull) {
+                        document.getElementById(`radio-${vote}`).checked = true;
+                    }
+                }
+                let bulletListId = isNull ? 'undecided' : `votes-for-${vote}`;
+                let bulletList = document.getElementById(bulletListId);
+                bulletList.innerHTML += `<li>${playerName}</li>`;
+            }
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function (event) {
+        liveSend({});
+    });
+
+</script>
+
+{{ endblock }}
+
+

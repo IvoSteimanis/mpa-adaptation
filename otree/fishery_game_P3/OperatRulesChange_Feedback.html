@@ -1,0 +1,45 @@
+{{ block title }}
+    Fishery Game: Period 3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+<h4><u>Pagsulondan sa pagpangisda</u></h4>
+{{ if not group.rep_constitution }}
+<p><h5>
+    Ang kadam-an nagpili para <b>{{ group.field_display('oper_rule_voting') }}</b>
+    {{ if not group.oper_rule_voting }}
+        <p>
+            <br>Subong ikaw makapadayun.
+        </p>
+    {{ else }}
+        <p>
+            <br>Palihug pili sang desisyon sa masunod nga page.
+        </p>
+        {{ endif }}
+</h5></p>
+{{ else }}
+<h5><p>
+    Ang inyo leader nag pili sang <b>{{ group.field_display('oper_rule_voting') }}</b>
+</p>
+        {{ if not group.oper_rule_voting }}
+            <p>
+                <br>Subong ikaw makapadayun.
+            </p>
+        {{ else }}
+            {{ if player.leader_role }}
+                <p>
+                    <br>Palihug pili sang desisyon sa masunod nga page.
+                </p>
+            {{ else }}
+                <p>
+                    <br>Imo makita ang resulta sa masunod nga page.
+                </p>
+            {{ endif }}
+        {{ endif }}
+</h5>
+{{ endif }}
+
+{{ next_button }}
+
+
+{{ endblock }}

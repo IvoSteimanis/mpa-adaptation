@@ -1,0 +1,68 @@
+{% block global_styles  %}
+<style>
+        #responsive-symb {  width: 400px;  height: auto; }
+        p.big {line-height: 1.3;}
+</style>
+{% endblock %}
+
+{{ block title }}
+ Desisyon sa pagpangisda: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+
+
+{{ block content }}
+    <h4>Kabilogan nga kita: {{ participant.payoff }}</h4>
+
+    <table class="table-condensed" style="width:600px; margin-top:-10px;">
+        <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+        <tr><h3>Estado sang lugar nga gina pangisdaan:</h3></tr>
+        <tr><td><h5>Estado subong:</h5></td><td><h5>{{ group.field_display('low_state') }}</h5></td></tr>
+         {{ if group.low_state }}
+        <tr><td><h5>Nauli-an?</h5></td><td><h5>{{ group.field_display('area_recovered_combined') }}</h5></td></tr>
+        {{ else }}
+        {{ endif }}
+    </table>
+        <img  src="{{ static 'fishery_game_P1/pulled_empty.jpg' }}" id="responsive-symb" >
+<br><br>
+    <table class="table-condensed" style="width:600px; margin-top:-10px;">
+        <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+        <tr><h3>Sa diin mo gusto mangisda?</h3></tr>
+        <tr><td><h5><b><mark style="color: purple; background-color: white">Lugar nga gina pangitlogan</mark></b></h5></td><td><h5>{{ if group.low_state }} {{ C.A_LOW|cu }} {{ else }} {{ C.A_HIGH|cu }} {{ endif }}</h5></td></tr>
+        <tr><td><h5><b><p class="big"><mark style="color: orange; background-color: white">Kinaandan nga lugar nga gina pangisdaan</mark></p></b></h5></td><td><h5>{{ if group.low_state }} {{ C.B_LOW|cu }} {{ else }} {{ C.B_HIGH|cu }} {{ endif }}</h5></td></tr>
+    </table>
+
+
+<div class="button button2">
+  <input type="radio" name="area_choice" value="1" id="A"/>
+    <label class="btn btn-default" for="A"><h4><p style="line-height:1.5em;"><mark  style="color: white; background-color: purple">Lugar nga gina pangitlogan</mark></p></h4></label>
+</div>
+<div class="button button1">
+  <input type="radio" name="area_choice" value="0" id="B"/>
+    <label class="btn btn-default" for="B"><h4><p style="line-height:1.5em;"><mark style="color: white; background-color: orange">Kinaandan nga lugar nga gina pangisdaan</mark></p></h4></label>
+</div>
+{{ formfield_errors 'area_choice' }}
+
+<br><br>
+<style>
+        #responsive-symb {  width: 65%;  height: auto; }
+
+        .button {
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 33%;
+            cursor: pointer;
+        }
+        .button1 {
+            padding: 15px 15px;
+            background-color: orange;}
+        .button2 {
+            padding: 30px 20px;
+            background-color: purple;}
+</style>
+{{ next_button }}
+
+
+{{ endblock }}

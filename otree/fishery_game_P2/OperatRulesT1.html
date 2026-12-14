@@ -1,0 +1,36 @@
+{{ block title }}
+    Fishery Game: Period 2/3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+    <h3>
+        <center>Pagsulondan sa pagpangisda</center>
+    </h3>
+        <p>
+            <img src="{{ static 'fishery_game_P2/pos_start_forbidden.jpg' }}" style="float:left" width="150px"/>
+            <h4>Lugar nga gin pili: <b>ara lang sa kinaandan nga ginapangisdaan</b>.</h4>
+            <p><h5>Ang pagpangisda sa lugar nga gina pangitlogan gina dumili-an.</h5></p>
+        </p><br><p></p>
+        <p>
+            <img src="{{ static 'global/fishing_methods_forbidden.png' }}" style="float:left" width="140px"/>
+            <h4>Pamaagi nga gin pili: <b>Ara lang sa normal nga pamaagi</b>.</h4>
+            <p><h5>Pagpangisda sang maid-id nga pamaagi gina dumili-an.</h5></p>
+        </p><br>
+        <p>
+            <img src="{{ static 'global/binoculars_1.png' }}" style="float:left" width="140px"/>
+            <h4>Lebel sang pagbantay: <b>Nubo</b></h4>
+            <p><h5>Imo makita kung sin-o ang nag lapas sa pagsulondan. Probabilidad nga mabal-an - 1/5.
+            <br> Magabayad ka sang PHP 2.00 kada round. </h5></p>
+        </p><br>
+        <p>
+            <img src="{{ static 'global/fines_1.png' }}" style="float:left" width="140px"/>
+            <h4>Multa: <b>Gamay</b></h4>
+            <p><h5>Ang nabal-an nga naglapas sang layi magabayad sang PHP 10.00.</h5></p>
+        </p><br>
+
+<br>
+{{ next_button }}
+
+{{ endblock }}
+
+

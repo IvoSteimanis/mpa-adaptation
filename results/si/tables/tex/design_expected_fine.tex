@@ -1,7 +1,11 @@
-                    &\multicolumn{1}{c}{Detection rate}&\multicolumn{1}{c}{Monitor cost/person}&\multicolumn{1}{c}{Fine}&\multicolumn{1}{c}{E[fine $|$ violation]}\\
+\begin{tabular}{lcccc}
+\toprule
+&\multicolumn{1}{c}{Detection rate}&\multicolumn{1}{c}{Monitor cost/person}&\multicolumn{1}{c}{Fine}&\multicolumn{1}{c}{E[fine $|$ violation]}\\
 \midrule
 Voluntary (no monitoring)&--&0 PHP&0 PHP&0 PHP\\
 Low monitoring + Low fine&1:5&2 PHP&10 PHP&2 PHP\\
 High monitoring + Low fine&3:5&8 PHP&10 PHP&6 PHP\\
 Low monitoring + High fine&1:5&2 PHP&40 PHP&8 PHP\\
 High monitoring + High fine&3:5&8 PHP&40 PHP&24 PHP\\
+\bottomrule
+\end{tabular}

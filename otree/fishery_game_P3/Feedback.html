@@ -1,0 +1,186 @@
+{{ block title }}
+ Desisyon sa pagpangisda sang inyo grupo: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+    <h4>Kabilogan nga kita: {{ participant.payoff }}</h4>
+<p>
+        {{ if group.monitoring_rule > 1 }}
+                {{ if group.fisher_entered == 0 }}
+                <img src="{{ static 'fishery_game_P2/pos_5B.jpg' }}" width="400px"/>
+                {{ elif group.fisher_entered == 1 }}
+                <img src="{{ static 'fishery_game_P2/pos_1A_4B.jpg' }}" width="400px"/>
+                {{ elif group.fisher_entered == 2 }}
+                <img src="{{ static 'fishery_game_P2/pos_2A_3B.jpg' }}" width="400px"/>
+                {{ elif group.fisher_entered == 3 }}
+                <img src="{{ static 'fishery_game_P2/pos_3A_2B.jpg' }}" width="400px"/>
+                {{ elif group.fisher_entered == 4 }}
+                <img src="{{ static 'fishery_game_P2/pos_4A_1B.jpg' }}" width="400px"/>
+                {{ elif group.fisher_entered == 5 }}
+                <img src="{{ static 'fishery_game_P2/pos_5A.jpg' }}" width="400px"/>
+                {{ endif }}
+        {{ endif }}
+</p>
+<h5>
+{{ if group.low_state }}
+        {{ if group.fisher_entered == 0 }}
+                {{ if group.fisher_high_effort == 0 }}
+                        <p> Wala may nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> ukon nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                {{ else }}
+                        <p> Wala may nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> pero may nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                                {{ if player.detection_effort }}
+                                        <hr style="width: 53%;">Ikaw ang opisyal nga <b><mark style="color: black; background-color: red">NABAL-AN!</mark></b><hr style="width: 53%;">
+                                        <br><br>Kita antis nabal-an: {{ player.payoff_before_monitoring }}
+                                        <br>Kita pagkatapos nabal-an: {{ player.payoff }}
+                                {{ elif not player.detection_effort and player.effort_choice == 1 and group.effort_rule }}
+                                        <br><hr style="width: 53%;"><i>Ikaw wala na bal-an.</i>
+                                {{ endif }}
+                                <br>
+                        {{ endif }}
+                {{ endif }}
+        {{ else }}
+                {{ if group.fisher_high_effort == 0 }}
+                        <p> May ara nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> pero wala may nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                </table>
+                                {{ if player.detection_area }}
+                                        <hr style="width: 53%;">Ikaw ang opisyal nga <b><mark style="color: black; background-color: red">NABAL-AN!</mark></b><hr style="width: 53%;">
+                                        <br><br>Kita antis nabal-an: {{ player.payoff_before_monitoring }}
+                                        <br>Kita pagkatapos nabal-an: {{ player.payoff }}
+                                {{ elif not player.detection_area and player.area_choice == 1 and group.area_rule }}
+                                        <br><hr style="width: 53%;"><i>Ikaw wala na bal-an.</i>
+                                {{ endif }}
+                                <br>
+                        {{ endif }}
+                {{ else }}
+                        <p> May ara nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> kag nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                                {{ if player.detection_effort or player.detection_area }}
+                                        <hr style="width: 53%;">Ikaw ang opisyal nga <b><mark style="color: black; background-color: red">NABAL-AN!</mark></b><hr style="width: 53%;">
+                                        <br><br>Kita antis nabal-an: {{ player.payoff_before_monitoring }}
+                                        <br>Kita pagkatapos nabal-an: {{ player.payoff }}
+                                {{ elif not player.detection_effort and not player.detection_area }}
+                                        {{ if player.area_choice == 1 or player.effort_choice == 1 }}
+                                                {{ if group.area_rule or group.effort_rule }}
+                                                        <br><hr style="width: 53%;"><i>Ikaw wala na bal-an.</i>
+                                                {{ endif }}
+                                        {{ endif }}
+                                {{ endif }}
+                                <br>
+                        {{ endif }}
+                {{ endif }}
+
+        {{ endif }}
+{{ else }}
+        {{ if group.fisher_entered == 0 }}
+                {{ if group.fisher_high_effort == 0 }}
+                        <p> Wala may nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> ukon nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                        <p> Kita subong magabunot sang bola halin sa bag para mag desisyon kung ang lugar nga gina pangisdaan magapabilin sa <b>MATAAS NGA ESTADO SANG KADAMUON SANG ISDA.</b>.</p>
+                        <img src="{{ static 'fishery_game_P1/bag_opaque.jpg' }}" class="center"/>
+                {{ else }}
+                        <p> Wala may nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> pero may nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                                {{ if player.detection_effort }}
+                                        <hr style="width: 53%;">Ikaw ang opisyal nga <b><mark style="color: black; background-color: red">NABAL-AN!</mark></b><hr style="width: 53%;">
+                                        <br><br>Kita antis nabal-an: {{ player.payoff_before_monitoring }}
+                                        <br>Kita pagkatapos nabal-an: {{ player.payoff }}
+                                {{ elif not player.detection_effort and player.effort_choice == 1 and group.effort_rule }}
+                                        <br><hr style="width: 53%;"><i>Ikaw wala na bal-an.</i>
+                                {{ endif }}
+                                <br>
+                        {{ endif }}
+                        <p> <br>Kita subong magabunot sang bola halin sa bag para mag desisyon kung ang lugar nga gina pangisdaan magapabilin sa <b>MATAAS NGA ESTADO SANG KADAMUON SANG ISDA.</b>.</p>
+                        <img src="{{ static 'fishery_game_P1/bag_opaque.jpg' }}" class="center" width="150px"/>
+                {{ endif }}
+        {{ else }}
+                {{ if group.fisher_high_effort == 0 }}
+                        <p> May ara nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> pero wala may nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                </table>
+                                {{ if player.detection_area }}
+                                        <hr style="width: 53%;">Ikaw ang opisyal nga <b><mark style="color: black; background-color: red">NABAL-AN!</mark></b><hr style="width: 53%;">
+                                        <br><br>Kita antis nabal-an: {{ player.payoff_before_monitoring }}
+                                        <br>Kita pagkatapos nabal-an: {{ player.payoff }}
+                                {{ elif not player.detection_area and player.area_choice == 1 and group.area_rule }}
+                                        <br><hr style="width: 53%;"><i>Ikaw wala na bal-an.</i>
+                                {{ endif }}
+                                <br>
+                        {{ endif }}
+                {{ else }}
+                        <p> May ara nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> kag nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                                {{ if player.detection_effort or player.detection_area }}
+                                        <hr style="width: 53%;">Ikaw ang opisyal nga <b><mark style="color: black; background-color: red">NABAL-AN!</mark></b><hr style="width: 53%;">
+                                        <br><br>Kita antis nabal-an: {{ player.payoff_before_monitoring }}
+                                        <br>Kita pagkatapos nabal-an: {{ player.payoff }}
+                                {{ elif not player.detection_effort and not player.detection_area }}
+                                        {{ if player.area_choice == 1 or player.effort_choice == 1 }}
+                                                {{ if group.area_rule or group.effort_rule }}
+                                                        <br><hr style="width: 53%;"><i>Ikaw wala na bal-an.</i>
+                                                {{ endif }}
+                                        {{ endif }}
+                                {{ endif }}
+                                <br>
+                        {{ endif }}
+                {{ endif }}
+                        <p> <br>Kita subong magabunot sang bola halin sa bag para mag desisyon kung ang lugar nga gina pangisdaan magapabilin sa <b>MATAAS NGA ESTADO SANG KADAMUON SANG ISDA.</b>.</p>
+                        <img src="{{ static 'fishery_game_P1/bag_opaque.jpg' }}" width="250px" class="center"/>
+        {{ endif }}
+{{ endif }}
+</h5>
+<p></p>
+<style>
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+p.big {line-height: 1.3;}
+</style>
+<br>
+    {{ next_button }}
+{{ endblock }}

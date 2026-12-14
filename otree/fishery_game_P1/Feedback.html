@@ -1,0 +1,67 @@
+{{ block title }}
+ Ang imo desisyon sa pagpangisda sang inyo grupo: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+    <h4>Kabilogan nga kita: {{ participant.payoff }}</h4>
+<br>
+<h5>
+{{ if group.low_state }}
+  {{ if group.fisher_entered == 0 }}
+                {{ if group.fisher_high_effort == 0 }}
+                        <p> Wala may nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> ukon nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                {{ else }}
+                        <p> Wala may nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> pero may nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                {{ endif }}
+        {{ else }}
+                {{ if group.fisher_high_effort == 0 }}
+                        <p> May ara nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> pero wala may nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                {{ else }}
+                        <p> May ara nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> kag nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                {{ endif }}
+
+        {{ endif }}
+
+{{ else }}
+        {{ if group.fisher_entered == 0 }}
+                {{ if group.fisher_high_effort == 0 }}
+                        <p> Wala may nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> ukon nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                        <p> Kita subong magabunot sang bola halin sa bag para mag desisyon kung ang lugar nga gina
+                            pangisdaan magapabilin sa <b>MATAAS NGA ESTADO SANG KADAMUON SANG ISDA</b>.</p>
+                        <img src="{{ static 'fishery_game_P1/bag_opaque.jpg' }}" class="center"/>
+                {{ else }}
+                        <p> Wala may nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> pero may nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                        <p> Kita subong magabunot sang bola halin sa bag para mag desisyon kung ang lugar nga gina
+                            pangisdaan magapabilin sa <b>MATAAS NGA ESTADO SANG KADAMUON SANG ISDA</b>.</p>
+                        <img src="{{ static 'fishery_game_P1/bag_opaque.jpg' }}" class="center"/>
+                {{ endif }}
+        {{ else }}
+                {{ if group.fisher_high_effort == 0 }}
+                        <p> May ara nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> pero wala may nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                {{ else }}
+                        <p> May ara nag sulod sa <b><mark style="color: purple; background-color: white">lugar nga gina pangitlogan</mark></b> kag nag gamit sang
+                        <b><mark style="color: darkred; background-color: white">ma id-id nga pamaagi</mark></b>.</p>
+                {{ endif }}
+                        <p> Kita subong magabunot sang bola halin sa bag para mag desisyon kung ang lugar nga gina
+                            pangisdaan magapabilin sa <b>MATAAS NGA ESTADO SANG KADAMUON SANG ISDA</b>.</p>
+                        <img src="{{ static 'fishery_game_P1/bag_opaque.jpg' }}" class="center"/>
+        {{ endif }}
+
+{{ endif }}
+</h5>
+<style>
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 40%;
+}
+</style>
+    {{ next_button }}
+{{ endblock }}

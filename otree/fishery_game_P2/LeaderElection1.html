@@ -1,0 +1,37 @@
+{{ block title }}
+    Fishery Game: Period 2/3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+
+    <p>
+        {{ if group.round_number == 4 and group.leader_half_period == True }}
+            Ikaw nagpili sang 3 ka rounds nga termino sang leader. Tion sa pagpili sang bag-o!
+        {{ endif }}
+    </p>
+    <h4>
+        <img  src="{{ static 'global/leader.png' }}" width="120px"/>
+        Pagpili sang leader
+    </h4>
+    <p>
+        <h5>
+        Subong ikaw kinahanglan magpili sang leader sang grupo.
+        <br>Pwde ka makahimo desisyon sa iban nga manugpangisda basi sa pamatasan nila sa nagligad nga hampang!
+        <hr style="width: 53%;"></h5>
+    </p>
+    <p>Magpili sang mga masunod nga pilili-an kung ano nga pamatasan ang gusto mo ipakita.
+        <br>Kung indi mo gusto ipakita, pili-a ang "HINDI PAGPAKITA".</p>
+    {{ for field in C.CHARACTERISTICS }}
+    <label>
+        <input type="checkbox" name="{{ field.name }}" value="1">
+        {{ field.label }}
+    </label><br>
+    {{ endfor }}
+
+<p>
+
+{{ next_button }}
+
+{{ endblock }}
+
+

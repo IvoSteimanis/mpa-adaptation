@@ -1,0 +1,31 @@
+{{ block title }}
+Resulta halin sa pagbunot sang bola: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+    <h4>Kabilogan nga kita: {{ participant.payoff }}</h4>
+<h5>
+{{ if group.change }}
+    <p>Ang <b><mark style="color: orange; background-color: white">orange</mark></b> nga bola ang nabunotan.</p>
+    <p>Ang imo lugar nga gina pangisdaan <i>nag saylo sa manubo nga kadamuon sang isda.</i></p>
+    <img src="{{ static 'fishery_game_P1/red_ball.jpg' }}" class="center"/>
+{{ else }}
+    <p>Ang <b><mark style="color: #008CBA; background-color: white">puti</mark></b> nga bola ang nabunotan.</p>
+    <b>Ang imo lugar nga gina pangisdaan <i>maga pabilin sa mataas nga kadamuon sang isda.</i></b>
+    <img src="{{ static 'fishery_game_P1/blue_ball.jpg' }}" class="center"/>
+{{ endif }}
+</h5>
+
+<style>
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 40%;
+}
+</style>
+
+
+    {{ next_button }}
+{{ endblock }}
+
+

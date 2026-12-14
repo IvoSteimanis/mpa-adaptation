@@ -1,0 +1,31 @@
+{{ block title }}
+    Fishery Game: Period 2/3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+
+<h4>
+{{ if not group.rep_constitution }}
+<p>
+    Ang imo grupo nagpili sang masunod nga pagsulondan sa pagpangisda:
+</p>
+{{ else }}
+<p>
+    Ang leader nagpili sang masunod nga pagsulondan sa pagpangisda:
+</p>
+{{ endif }}
+</h4>
+    <table class="table table-striped" width="100%">
+        <tr><td width="50%"><h5>Pagsulondan sa lugar nga gina pangisdaan:</h5></td><td width="50%"><h5>{{ group.field_display('area_rule') }}</h5></td></tr>
+        <tr><td width="50%"><h5>Pamaagi nga gin pili:</h5></td><td width="50%"><h5>{{ group.field_display('effort_rule') }}</h5></td></tr>
+        <tr><td width="50%"><h5>Lebel sang pagbantay:</h5></td><td width="50%"><h5>{{ group.field_display('monitoring_rule') }}</h5></td></tr>
+        <tr><td width="50%"><h5>Multa:</h5></td><td width="50%"><h5>{{ group.field_display('fines_rule') }}</h5></td></tr>
+
+    </table>
+<br>
+
+{{ next_button }}
+
+{{ endblock }}
+
+

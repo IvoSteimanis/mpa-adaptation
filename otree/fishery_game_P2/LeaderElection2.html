@@ -1,0 +1,118 @@
+ {{ block title }}
+    Fishery Game: Period 2/3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+     <h4>
+        <img  src="{{ static 'global/leader.png' }}" width="120px"/>
+         Pagpili sang leader
+    </h4>
+
+    <table class="table">
+        <tr>
+            <th>ID sang manug pangisda</th>
+            <th>Pamatasan</th>
+        </tr>
+        {{ for other_player in other_players }}
+        <tr>
+            <td>Manug pangisda {{ other_player.id_in_group }} {{ if other_player == player }}(me){{ endif }}</td>
+            <td>
+                {{ if other_player.field_maybe_none('reveal_nothing_char') }}
+                    <p>Ang manugpangisda nga hindi gusto magpakita sang bisan ano.</p>
+                {{ else }}
+                    {{ if other_player.field_maybe_none('area_choice_char') }}
+                        <p>Ang gin pili nga lugar: {{ other_player.participant.area_choice_history }}</p>
+                    {{ endif }}
+                    {{ if other_player.field_maybe_none('effort_choice_char') }}
+                        <p>Ang gin pili nga pamaagi: {{ other_player.participant.effort_history }}</p>
+                    {{ endif }}
+                    {{ if other_player.field_maybe_none('smileys_sent_char') }}
+                        <p>Ginpadala nga reaksyon: {{ other_player.participant.sum_smileys_down_sent_history }}</p>
+                    {{ endif }}
+                    {{ if other_player.field_maybe_none('smileys_received_char') }}
+                        <p>Nabaton nga reaksyon: {{ other_player.participant.sum_smileys_down_received_history }}</p>
+                    {{ endif }}
+                    {{ if other_player.field_maybe_none('punish_sent_char') }}
+                        <p>Kwarta nga ginpundo para mabuhinan ang kita sang iban: PHP {{ other_player.participant.cost_of_punishing_history }}</p>
+                    {{ endif }}
+                    {{ if other_player.field_maybe_none('punish_received_char') }}
+                        <p>Kwarta nga ginbuhin sa imo kita tungod sa iban: PHP {{ other_player.participant.punishment_received_history }}</p>
+                    {{ endif }}
+                    {{ if other_player.field_maybe_none('reveal_nothing_char') }}
+                        <p>Ang manugpangisda nga hindi gusto magpakita sang bisan ano.</p>
+                    {{ endif }}
+                {{ endif }}
+            </td>
+        </tr>
+        {{ endfor }}
+
+    </table>
+
+
+<p>
+    Sin-o ang mangin leader sang grupo? Kung makapili na ang kadam-an, ma padayun ka sa sunod nga page.
+</p>
+
+<table class="table table-striped">
+    <tr>
+        <th>Mga nominado</th>
+        <th>Akon gin pili</th>
+        <th>Mga nag pili</th>
+    </tr>
+    {{ for choice in C.CHOICES_LEADER }}
+    <tr>
+        <th>Manug pangisda {{ choice }}</th>
+        <td>
+            <input type="radio" name="my-vote" value="{{ choice }}" id="radio-{{ choice }}" onclick="vote(this)">
+        </td>
+        <td>
+            <ul id="votes-for-{{ choice }}" class="clear-on-redraw"></ul>
+        </td>
+    </tr>
+    {{ endfor }}
+</table>
+<h4>Wala pa naka pili nga manug pangisda</h4>
+<ul id="undecided" class="clear-on-redraw"></ul>
+
+<script>
+    let redrawableNodes = document.getElementsByClassName('clear-on-redraw');
+
+    function vote(btn) {
+        liveSend({vote: parseInt(btn.value)});
+    }
+
+    function liveRecv(data) {
+        if ('finished' in data) {
+            document.getElementById('form').submit();
+        }
+
+        if ('votes' in data) {
+            for (let ele of redrawableNodes) {
+                ele.innerHTML = '';
+            }
+            for (let [id_in_group, vote] of data.votes) {
+                let playerName = `Manug pangisda ${id_in_group}`;
+                let isMe = id_in_group === js_vars.my_id;
+                let isNull = vote === null;
+                if (isMe) {
+                    playerName += ' (me)';
+                    if (!isNull) {
+                        document.getElementById(`radio-${vote}`).checked = true;
+                    }
+                }
+                let bulletListId = isNull ? 'undecided' : `votes-for-${vote}`;
+                let bulletList = document.getElementById(bulletListId);
+                bulletList.innerHTML += `<li>${playerName}</li>`;
+            }
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function (event) {
+        liveSend({});
+    });
+
+</script>
+
+{{ endblock }}
+
+

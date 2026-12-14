@@ -1,0 +1,85 @@
+{{ block title }}
+    Fishery Game: Period 3/3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+
+    <h3>
+        <center> Pagsulondan sang konseho
+            <p><h5>Magpili kung ano nga pagsulondan sang konseho ang imo pagagamiton.</h5></p></center>
+    </h3>
+        <table class="table table-striped">
+            <tr>
+                <th colspan="2"><h4><center>Paghimo sang desisyon<br>
+                            <br><img src="{{ static 'global/decision_making.png' }}" width="450px"/><br>
+                </center></h4></th>
+            </tr>
+            <tr>
+                <td>
+                    <h5><b>Desisyon sang leader</b>: ang leader lang ang magahimo sang tanan nga desisyon.</h5>
+                </td>
+                <td>
+                    <h5><b>Ginpili sang kadam-an</b>: Ang opsyon ginabaton kung may 3 sa 5 nga partisipante nga nag boto para dira.</h5>
+                </td>
+            </tr>
+        </table>
+        <div class="button1">
+            <input type="radio" name="decision_making_choice" value="1" id="Rep"/>
+            <label class="btn btn-default" for="Rep"><h4><u><mark  style="color: black; background-color: white">Desisyon sang leader</mark></u></h4></label>
+        </div>
+        <div class="button1">
+            <input type="radio" name="decision_making_choice" value="0" id="Dem"/>
+            <label class="btn btn-default" for="Dem"><h4><u><mark style="color: black; background-color: white">Ginpili sang kadam-an</mark></u></h4></label>
+        </div>
+        <br>
+
+        <table class="table table-striped">
+            <tr>
+                <th colspan="2"><h4><center>Limitasyon sang termino</center></h4></th>
+            </tr>
+            <tr>
+                <td>
+                    <h5><b>Kada 3 ka rounds</b>: Ang leader maga pabilin sa posisyon sa 3 ka rounds.</h5>
+                </td>
+                <td>
+                    <h5><b>Kada 6 ka rounds</b>: Ang leader maga pabilin sa posisyon sa 6 ka rounds.</h5>
+                </td>
+            </tr>
+        </table>
+        <div class="button1">
+            <input type="radio" name="term_limit_choice" value="1" id="4"/>
+            <label class="btn btn-default" for="4"><h4><u><mark  style="color: black; background-color: white;">3 Rounds</mark></u></h4></label>
+        </div>
+        <div class="button1">
+            <input type="radio" name="term_limit_choice" value="0" id="8"/>
+            <label class="btn btn-default" for="8"><h4><u><mark style="color: black; background-color: white">6 Rounds</mark></u></h4></label>
+        </div>
+        {{ formfield_errors 'decision_making_choice' }}
+        {{ formfield_errors 'term_limit_choice' }}
+
+        <style>
+        .center {
+                    display: block;
+                    margin-left: auto;
+                    margin-right: auto;
+                    width: 70%;
+        }
+        .button1 {
+            border-style: solid;
+            border-color: green;
+            padding: 15px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 48%;
+            cursor: pointer;
+        }
+        </style>
+<br><br>
+{{ next_button }}
+
+{{ endblock }}
+
+

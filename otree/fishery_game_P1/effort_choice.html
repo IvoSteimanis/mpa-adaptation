@@ -1,0 +1,96 @@
+{{ block title }}
+ Desisyon sa pamaagi sang pagpangisda: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+
+{{ block content }}
+    <h4>Kabilogan nga kita: {{ participant.payoff }}</h4>
+<br>
+    <table class="table-condensed" style="width:600px; margin-top:-20px;">
+        <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+        <tr><h3>Estado sang lugar nga gina pangisdaan:</h3></tr>
+        <tr><td><h5>Estado subong:</h5></td><td><h5>{{ group.field_display('low_state') }}</h5></td></tr>
+         {{ if group.low_state }}
+        <tr><td><h5>Nauli-an?</h5></td><td><h5>{{ group.field_display('area_recovered_combined') }}</h5></td></tr>
+        {{ else }}
+        {{ endif }}
+    </table>
+<br>
+<br>
+        <img  src="{{ static 'global/fishing_methods_2.png' }}" id="responsive-symb" >
+
+<br><br>
+
+{{ if group.low_state }}
+
+    <table class="table-condensed" style="width:600px; margin-top:-10px;">
+        <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+        <tr><h3>Ano nga pamaagi sa pagpangisda ang imo gusto gamiton?</h3></tr>
+        <tr><p><h5><b><mark style="color: darkred; background-color: white">Ma id-id nga pamaagi</mark></b>
+         ikaw makakita sang dugang nga <b>10% nga kita</b> pero makapugong sa lugar nga gina pangisdaan para ma uli-an.</h5></p></tr>
+             {{ if player.area_choice == 1 }}
+        <tr><td width="50%"><h5>Gusto mo magpangisda sa:</h5></td><td width="50%"><h5><b>Lugar nga gina pangitlogan</b></h5></td></tr>
+        <tr><td width="50%"><h5>10% nga kita:</h5></td><td width="50%"><h5><b>{{ a_low_high|cu }}</b></h5></td></tr>
+            {{ else }}
+        <tr><td width="50%"><h5>Gusto mo magpangisda sa:</h5></td><td width="50%"><h5><b>Kinaandan nga lugar nga gina pangisdaan</b></h5></td></tr>
+        <tr><td width="50%"><h5>10% nga kita:</h5></td><td width="50%"><h5><b>{{ b_low_high|cu }}</b></h5></td></tr>
+            {{ endif }}
+    </table>
+
+
+{{ else }}
+    <h5><p> <b><mark style="color: darkred; background-color: white">Ma id-id nga pamaagi</mark></b> ikaw makakita sang dugang nga <b>10% nga kita</b>
+         pero naga saka ang tsansa nga maguba ang lugar nga gina pangisdaan kag pakadto sa manubo nga
+         estado sang kadamuon sang isda bisan pa nga ikaw ang mangisda sa kinaandan nga lugar nga gina pangisdaan.
+    </p></h5>
+    <table class="table-condensed" style="width:600px; margin-top:-20px;">
+        <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+        <tr><h3>Ano nga pamaagi sa pagpangisda ang imo gusto gamiton?</h3></tr>
+             {{ if player.area_choice == 1 }}
+        <tr><td><h5>Gusto mo magpangisda sa:</h5></td><td><h5><b>Lugar nga gina pangitlogan</b></h5></td></tr>
+        <tr><td><h5>10% nga kita:</h5></td><td><h5><b>{{ a_high_high|cu }}</b></h5></td></tr>
+            {{ else }}
+        <tr><td><h5>Gusto mo magpangisda sa:</h5></td><td><h5><b>Kinaandan nga lugar nga gina pangisdaan</b></h5></td></tr>
+        <tr><td><h5>10% nga kita:</h5></td><td><h5><b>{{ b_high_high|cu }}</b></h5></td></tr>
+            {{ endif }}
+    </table>
+
+{{ endif }}
+<br>
+<div class="button button2">
+  <input type="radio" name="effort_choice" value="1" id="high">
+    <label class="btn btn-default" for="high"><h4><mark  style="color: white; background-color: darkred">Ma id-id nga pamaagi</mark></h4></label>
+</div>
+<div class="button button1">
+  <input type="radio" name="effort_choice" value="0" id="normal">
+    <label class="btn btn-default" for="normal"><h4><mark style="color: white; background-color: darkblue">Normal nga pamaagi</mark></h4></label>
+</div>
+{{ formfield_errors 'effort_choice' }}
+<br>
+
+<style>
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 60%;
+}
+  #responsive-symb {  width: 400px;  height: auto; }
+
+  .button {
+            padding: 15px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 35%;
+            cursor: pointer;
+        }
+  .button1 {background-color: darkblue;}
+  .button2 {background-color: darkred;}
+</style>
+<br><br>
+{{ next_button }}
+
+
+{{ endblock }}

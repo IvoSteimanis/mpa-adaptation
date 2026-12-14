@@ -87,6 +87,8 @@ replication_package/
 ├── processed/                      Analysis datasets (survey_clean, panel_clean, fishery_game_long,
 │                                   fishery_game_wide, game_wide).
 ├── documentation/                  Codebooks and survey/quiz instruments.
+├── otree/                          oTree 5.9.3 code that ran the experiment (game screens and
+│                                   instructions in Hiligaynon).
 └── results/
     ├── main/figures/               Main-text figures.
     ├── si/figures/                 SI figures.
@@ -116,8 +118,8 @@ Table bodies are in `results/si/tables/tex/`; captions and notes are in the SI d
 
 | SI table | Script | Output |
 |---|---|---|
-| S1 Payoffs and expected fines | `design_tables_from_source.py` | `design_payoffs_per_round.tex`, `design_expected_fine.tex` |
-| S2 State transition probabilities | `design_tables_from_source.py` | `design_transitions_p12.tex`, `design_transitions_p3.tex` |
+| S1 Payoffs, expected fines (Panels A-B) and single-player best responses (Panels C-D) | `design_tables_from_source.py` | `design_payoffs_per_round.tex`, `design_expected_fine.tex`, `design_lone_deviator_p2.tex`, `design_lone_deviator_p3.tex` |
+| S2 State transition probabilities (as implemented in oTree) | `design_tables_from_source.py` | `design_transitions_p12.tex`, `design_transitions_p3.tex` |
 | S3 Balance and perceptions | `05_suppl_analysis.do` | `balance_table.tex`, `perception_summary.tex` |
 | S4 Survey enforcement predictors | `05_suppl_analysis.do` | `survey_enforcement_predictors.tex` |
 | S5 Phase-1 equivalence | `06_revision_analysis.do` | `rev_phase1_equivalence.tex` |
@@ -129,7 +131,7 @@ Table bodies are in `results/si/tables/tex/`; captions and notes are in the SI d
 | S11 Preregistered specification | `06_revision_analysis.do`; deviations table written by hand | `rev_preregistered_spec.tex`, `rev_registered_winsorization.tex`, `prereg_deviations.tex` |
 | S12 Dropping final rounds | `06_revision_analysis.do` | `rev_endgame_droprounds.tex`, `rev_droprounds_ecological.tex` |
 | S13 Leader-decides channel | `06_revision_analysis.do` | `rev_endgame_channels.tex` |
-| S14 Perceived autonomy | `05_suppl_analysis.do`; item list written by hand | `cdp_treatment_effects.tex`, `cdp_question_list.tex` |
+| S14 Perceived autonomy | `05_suppl_analysis.do`; item list written by hand from the scale definitions in `05_suppl_analysis.do` | `cdp_treatment_effects.tex`, `cdp_question_list.tex` |
 | S15 Discussion frequency | `06_revision_analysis.do` | `discussion_rates.tex` |
 
 ### 4.3 Supplementary Information: figures
@@ -166,6 +168,7 @@ Table bodies are in `results/si/tables/tex/`; captions and notes are in the SI d
 
 - `documentation/Kobo_Post-Exp-Survey_7.xls`: XLSForm of the post-experiment survey.
 - `documentation/Quiz (English and Haligaynon).docx`: comprehension-quiz items in English and Hiligaynon.
+- `otree/`: the oTree 5.9.3 project that ran the experiment, with all game screens and instructions as shown to participants (in Hiligaynon). The database URL, admin password and secret key were removed from `settings.py`; to run it locally, set `OTREE_ADMIN_PASSWORD` and `OTREE_SECRET_KEY` and use `otree devserver`.
 
 No external download is required.
 

@@ -1,0 +1,92 @@
+{{ block title }}
+Pagbuhin sang kwarta: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+    <h4>Kabilogan nga kita: {{ participant.payoff }}</h4>
+<h5>
+{{ if group.low_state }}
+        {{ if group.fisher_entered == 0 }}
+                {{ if group.fisher_high_effort != 0 }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ endif }}
+        {{ else }}
+                {{ if group.fisher_high_effort == 0 }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ else }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ endif }}
+
+        {{ endif }}
+{{ else }}
+        {{ if group.fisher_entered == 0 }}
+                {{ if group.fisher_high_effort != 0 }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ endif }}
+        {{ else }}
+                {{ if group.fisher_high_effort == 0 }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ else }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ endif }}
+        {{ endif }}
+{{ endif }}
+<hr style="width: 53%;">
+</h5>
+    <h5><li>Ikaw maka pundo asta sa {{ participant.payoff }} para buhinan ang kita sang iban nga manug pangisda.</li>
+    <li>Kada PHP nga imo gin pundo, ang iban nga manug pangisda pagabuhinan sang doble.</li></h5>
+
+<p><h4>Palihug pili sang kantidad sa peso <img  src="{{ static 'global/peso_punish.png' }}" id="responsive-symb" > nga imo gusto nga ihatag para mabuhinan ang kita ...</h4></p>
+
+    <h5>{{ formfields }}</h5>
+<style>
+        #responsive-symb {  width: 80px;  height: auto; }
+        p.big {line-height: 1.6;}
+</style>
+    {{ next_button }}
+{{ endblock }}
+
+

@@ -1,0 +1,92 @@
+{% block global_styles  %}
+<style>
+        #responsive-symb {  width: 40px;  height: auto; }
+        p.big {line-height: 1.6;}
+</style>
+{% endblock %}
+
+{{ block title }}
+Social feedback: Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+    <h4>Kabilogan nga kita: {{ participant.payoff }}</h4>
+<h5>
+{{ if group.low_state }}
+        {{ if group.fisher_entered == 0 }}
+                {{ if group.fisher_high_effort != 0 }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ endif }}
+        {{ else }}
+                {{ if group.fisher_high_effort == 0 }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ else }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ endif }}
+
+        {{ endif }}
+{{ else }}
+        {{ if group.fisher_entered == 0 }}
+                {{ if group.fisher_high_effort != 0 }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ endif }}
+        {{ else }}
+                {{ if group.fisher_high_effort == 0 }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ else }}
+                        {{ if group.monitoring_rule > 1 }}
+                                <img src="{{ static 'global/binoculars_1.png' }}" width="150px"/><br>
+                                <table class="table-condensed" style="width:500px; margin-top:-20px;">
+                                <tr><td colspan="2" style="width: 30%;"><hr/></td></tr>
+                                <tr><h3>Resulta sang pagbantay:</h3></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag sulod sa <mark style="color: purple; background-color: white"><b>lugar nga gina pangitlogan</b>?</mark></p></h6></td><td><h6>{{ area_a_entered_history }}</h6></td></tr>
+                                <tr><td><h6><p class="big">Sin-o ang nag gamit sang <mark style="color: darkred; background-color: white"><b>maid-id nga pamaag</b>?</mark></p></h6></td><td><h6>{{ high_effort_history }}</h6></td></tr>
+                                </table>
+                        {{ endif }}
+                {{ endif }}
+        {{ endif }}
+{{ endif }}
+</h5>
+
+<p><h4>Palihug pili kung sin-o sa manug pangisda ang imo gusto padal-an sang <img src="{{ static 'fishery_game_P1/thumbs_down.png' }}" id="responsive-symb"/>  ...</h4></p>
+        <h5>{{ formfields }}</h5>
+
+    {{ next_button }}
+{{ endblock }}
+
+

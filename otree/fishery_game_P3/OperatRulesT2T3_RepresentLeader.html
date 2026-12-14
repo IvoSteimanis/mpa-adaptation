@@ -1,0 +1,168 @@
+{{ block title }}
+    Fishery Game: Period 3/3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+<h4>
+    <center> Pagsulondan sa pagpangisda</center>
+</h4>
+<p>
+    Ikaw ang leader, kinahanglan mo mag pili sa mga masunod nga pagsulondan!
+</p>
+<table class="table table-striped" width="100%">
+    <tr>
+        <th colspan="2"><center>Pagsulondan sa lugar nga gina pangisdaan<br>
+        <img src="{{ static 'global/ground_rule.png' }}" width="400px"/><br></center></th>
+    </tr>
+    <tr>
+        <td width="50%">
+            <b>Wala</b>: Wala sang gina dumili-an nga lugar.
+        </td>
+        <td width="50%">
+            <b>Ara lang sa lugar nga Pangisdaan</b>: Pagpangisda sa lugar nga gina pangitlogan gina dumili-an.
+        </td>
+    </tr>
+</table>
+<div class="button1">
+    <input type="radio" name="area_rule_choice" value="0" id="None"/>
+    <label class="btn btn-default" for="None"><h4><u><mark style="color: black; background-color: white">Wala</mark></u></h4></label>
+</div>
+<div class="button1">
+    <input type="radio" name="area_rule_choice" value="1" id="OnlyB"/>
+    <label class="btn btn-default" for="OnlyB"><h4><u><mark style="color: black; background-color: white">Ara lang sa lugar nga Pangisdaan</mark></u></h4></label>
+</div>
+<br>
+<br>
+
+<table class="table table-striped" width="100%">
+    <tr>
+        <th colspan="2"><center>Pamaagi sang pagpangisda<br>
+        <img src="{{ static 'global/methods_rule.png' }}" width="350px"/><br></center></th>
+    </tr>
+    <tr>
+        <td width="50%">
+            <b>Wala</b>: Wala sang gina dumili-an nga pamaagi sa pagpangisda.
+        </td>
+        <td width="50%">
+            <b>Ara lang sa normal nga pamaagi</b>: Pagpangisda sang maid-id nga pamaagi gina dumili-an.
+        </td>
+    </tr>
+</table>
+<div class="button1">
+    <input type="radio" name="effort_rule_choice" value="0" id="Norule"/>
+    <label class="btn btn-default" for="Norule"><h4><u><mark  style="color: black; background-color: white">Wala</mark></u></h4></label>
+</div>
+<div class="button1">
+    <input type="radio" name="effort_rule_choice" value="1" id="OnlyNorm"/>
+    <label class="btn btn-default" for="OnlyNorm"><h4><u><mark style="color: black; background-color: white">Ara lang sa normal nga pamaagi</mark></u></h4></label>
+</div>
+<br>
+<br>
+
+<table class="table table-striped" width="100%">
+    <tr>
+        <th colspan="3"><center>Lebel sang pagbantay
+        <p><img src="{{ static 'global/binoculars_1.png' }}" width="150px"/></p></center></th>
+    </tr>
+    <tr>
+        <td width="33%">
+            <b>Wala sang nagabantay</b>: <br>Wala sang may naga bantay sa nag lapas sang pagsulondan.
+        </td>
+        <td width="33%">
+            <b>Nubo (1:5)</b>: <br>Imo makita kung sin-o ang nag lapas sa pagsulondan. Probabilidad nga mabal-an - <b>1/5</b>.
+            <br>Magabayad ka sang PHP 2.00 kada round. </p>
+        </td>
+        <td width="33%">
+            <b>Mataas (3:5)</b>: <br>Imo makita kung sin-o ang nag lapas sa pagsulondan. Probabilidad nga mabal-an - <b>3/5</b>.
+            <br>Magabayad ka sang PHP 8.00 kada round. </p>
+        </td>
+    </tr>
+</table>
+<div class="button2">
+    <input type="radio" name="monitoring_rule_choice" value="1" id="Norules"/>
+    <label class="btn btn-default" for="Norules"><h4><u><mark  style="color: black; background-color: white">Wala</mark></u></h4></label>
+</div>
+<div class="button2">
+    <input type="radio" name="monitoring_rule_choice" value="2" id="Low"/>
+    <label class="btn btn-default" for="Low"><h4><u><mark style="color: black; background-color: white">Nubo (1:5)</mark></u></h4></label>
+</div>
+<div class="button2">
+    <input type="radio" name="monitoring_rule_choice" value="3" id="High"/>
+    <label class="btn btn-default" for="High"><h4><u><mark style="color: black; background-color: white">Mataas (3:5)</mark></u></h4></label>
+</div>
+<br>
+<br>
+
+<table class="table table-striped" width="100%">
+    <tr>
+        <th colspan="3"><center>Multa
+        <p><img src="{{ static 'global/fines_1.png' }}" width="150px"/></p></center></th>
+    </tr>
+    <tr>
+        <td width="33%">
+            <b>Wala multa</b>: <br>Wala sang multa sa mga naglapas sang pagsulondan.
+        </td>
+        <td width="33%">
+            <b>Gamay (PHP 10.00)</b>: <br>Ang mabal-an nga naglapas sang pagsulondan maga bayad sang PHP <b>10.00</b>.
+        </td>
+        <td width="33%">
+            <b>Taas (PHP 40.00)</b>: <br>Ang mabal-an nga naglapas sang pagsulondan maga bayad sang PHP <b>40.00</b>.
+        </td>
+    </tr>
+</table>
+<div class="button2">
+    <input type="radio" name="fines_rule_choice" value="1" id="Noruless"/>
+    <label class="btn btn-default" for="Noruless"><h4><u><mark  style="color: black; background-color: white">Wala</mark></u></h4></label>
+</div>
+<div class="button2">
+    <input type="radio" name="fines_rule_choice" value="2" id="Loww"/>
+    <label class="btn btn-default" for="Loww"><h4><u><mark style="color: black; background-color: white">Gamay (PHP 10.00)</mark></u></h4></label>
+</div>
+<div class="button2">
+    <input type="radio" name="fines_rule_choice" value="3" id="Highh"/>
+    <label class="btn btn-default" for="Highh"><h4><u><mark style="color: black; background-color: white">Taas (PHP 40.00)</mark></u></h4></label>
+</div>
+
+{{ formfield_errors 'area_rule_choice' }}
+{{ formfield_errors 'effort_rule_choice' }}
+{{ formfield_errors 'monitoring_rule_choice' }}
+{{ formfield_errors 'fines_rule_choice' }}
+
+        <style>
+        .center {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        width: 70%;
+        }
+        .button1 {
+            border-style: solid;
+            border-color: green;
+            padding: 15px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 48%;
+            cursor: pointer;
+        }
+        .button2 {
+            border-style: solid;
+            border-color: green;
+            padding: 15px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 33%;
+            cursor: pointer;
+        }
+        </style>
+<br><br>
+{{ next_button }}
+
+{{ endblock }}
+
+

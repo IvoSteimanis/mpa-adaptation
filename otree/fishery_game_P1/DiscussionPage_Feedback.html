@@ -1,0 +1,24 @@
+{{ block title }}
+    Kataposan sang round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+
+{{ block content }}
+<h4><u>Pag-ilis sang pagsulondan</u></h4>
+<p><h5>
+    Nagpili para: <b>{{ group.field_display('discussion_voting') }}</b>
+    {{ if not group.discussion_voting }}
+        <p>
+            <br>Subong ikaw makapadayun sa pagpangisda.
+        </p>
+    {{ else }}
+        <p>
+            <br>Palihug mag-atubangay kamo kag magpartisipar sa deskosyon.
+            <br>
+            <img src="{{ static 'global/discussion.jpg' }}" class="center" width="400px"/>
+            <br>
+        </p>
+    {{ endif }}
+</h5></p>
+
+    {{ next_button }}
+{{ endblock }}

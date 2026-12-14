@@ -1,0 +1,26 @@
+{{ block title }}
+    Fishery Game: Period 3/3
+    <br>Round ({{ player.round_number }}/{{ C.NUM_ROUNDS}})
+{{ endblock }}
+{{ block content }}
+<p>
+    {{ if group.id_in_subsession > 2 }}
+        <h5>Ang inyo grupo nagpili sang <b><u>{{ group.field_display('rep_constitution') }}</u></b> kag
+        Limitasyon sang termino sang leader sa <b><u>{{ group.field_display('leader_half_period') }}.</u></b></h5>
+    {{ endif }}
+</p>
+<h5>
+    <p>
+    Ang inyo leader subong ay si <b>Manug pangisda {{ group.leader }}</b>.
+    </p>
+</h5>
+{{ if player.leader_role }}
+    <h4><b><mark style="color: orangered; background-color: white">Ikaw!</mark></b></h4>
+{{ endif }}
+<br>
+
+{{ next_button }}
+
+{{ endblock }}
+
+
