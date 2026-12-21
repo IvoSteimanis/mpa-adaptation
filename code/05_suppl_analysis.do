@@ -65,27 +65,8 @@ bys  period: tab1 rule_change if treatment > 1
 bys  period: tab1 rule_change if treatment > 1
 
 
-cap restore
-preserve
-drop if treatment==1
-drop if period==1
-
-collapse (mean) rule_change individ_rule_change_call _gr_discussion_voting, by(group_id village_id treatment round_number)
-xtset group_id round_number
-
-twoway (scatter village_id round_number if rule_change!=0,           msymbol(diamond) msize(medlarge) mcolor(cranberry)) ///
-       (scatter village_id round_number if individ_rule_change_call!=0, msymbol(circle)  msize(medsmall) mcolor(orange)) ///
-       (scatter village_id round_number if _gr_discussion_voting!=0,    msymbol(square)  msize(vsmall)   mcolor(navy%70)), ///
-    by(treatment, note("") rows(1) graphregion(margin(small))) ///
-    ylab(1(1)21, valuelabel labsize(7pt) angle(0) noticks) ///
-    ytitle("Village", size(9pt)) ///
-    xla(7(1)18, nogrid labsize(8pt)) xtitle("Round number", size(9pt)) xline(12.5) ///
-    subtitle(, size(10pt) margin(small) bcolor(none)) ///
-    legend(order(1 "Successful rule change" 2 "Individual vote to change rules" 3 "Group discussion to change rules") rows(1) size(8pt) pos(6) ring(1)) ///
-    xsize(5) ysize(2.5) scale(1)
-gr save  "$working_ANALYSIS/results/intermediate/fig_rule_inertia_game.gph", replace
-gr export "$working_ANALYSIS/results/si/figures/fig_rule_inertia_game.png", replace width(3165)
-restore
+* The group-by-round figure of rule revision (SI Fig. S9) is built in
+* code/09_rule_revision.do and code/fig_revision_heatmap.R.
 
 
 
