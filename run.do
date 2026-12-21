@@ -229,11 +229,16 @@ do "$working_ANALYSIS/code/06c_estimator_comparison.do"
 * visualises, Python draws the study-site map.
 do "$working_ANALYSIS/code/08_figure_data.do"
 
+* Rule revision in the game (exploratory): votes to change the rules, group
+* discussions and the round-13 rule sets. Figure data for SI Fig. S9 and the
+* aggregates in results/rule_revision/.
+do "$working_ANALYSIS/code/09_rule_revision.do"
+
 *-------------------------------------------------------------------------
 * R figures. Rscript must be on PATH; each call is guarded so a missing R
 * installation degrades to a warning rather than stopping the run.
 *-------------------------------------------------------------------------
-local RFIGS "fig_field_trajectories fig_main_results fig_endgame_and_regimes"
+local RFIGS "fig_field_trajectories fig_main_results fig_endgame_and_regimes fig_revision_heatmap"
 * In batch mode (`StataMP-64 -b do run.do`) Stata does not shell out: every
 * call below answers "request ignored because of batch mode" with `_rc` 0, and a
 * stale .png from an earlier run would satisfy an existence check.
@@ -245,7 +250,9 @@ local rmissing 0
 foreach f of local RFIGS {
     di _n "R figure: `f'"
     cap noisily shell Rscript "$working_ANALYSIS/code/`f'.R"
+    * main-text figures land in results/main/figures, SI Fig. S9 in results/si/figures
     capture confirm file "$working_ANALYSIS/results/main/figures/`f'.png"
+    if _rc capture confirm file "$working_ANALYSIS/results/si/figures/`f'.png"
     if _rc local rmissing = `rmissing' + 1
 }
 if `rmissing' > 0 {

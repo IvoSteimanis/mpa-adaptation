@@ -1,0 +1,12 @@
+treatment,nv_gate,g_gate,rep2,n
+{it:Constrained},0,0,0,210
+{it:Flexible},0,0,0,162
+{it:Flexible},0,0,1,48
+{it:Open},0,0,0,116
+{it:Open},2,0,0,1
+{it:Open},3,1,0,1
+{it:Open},4,1,0,1
+{it:Open},5,1,0,1
+{it:Open},0,0,1,86
+{it:Open},1,0,1,2
+{it:Open},5,1,1,2

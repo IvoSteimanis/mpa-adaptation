@@ -1,0 +1,9 @@
+treatment,nv_cons,g_cons,rep2,n
+{it:Constrained},0,0,0,210
+{it:Flexible},0,0,0,162
+{it:Flexible},0,0,1,48
+{it:Open},0,0,0,117
+{it:Open},4,1,0,1
+{it:Open},5,1,0,2
+{it:Open},0,0,1,88
+{it:Open},5,1,1,2

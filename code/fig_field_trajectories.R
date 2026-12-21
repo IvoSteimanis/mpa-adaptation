@@ -35,8 +35,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 
-source(file.path(Sys.getenv("IVO_TOOLS", "C:/Users/istei/Nextcloud_Ivo/tools"),
-                 "r", "theme_ivo.R"))
+# Shared figure theme, shipped with the package.
+source(file.path(Sys.getenv("REPLICATION_ROOT", "."), "code", "theme_ivo.R"))
 
 ROOT <- Sys.getenv("REPLICATION_ROOT", ".")
 FD   <- file.path(ROOT, "results", "figdata")

@@ -1,0 +1,17 @@
+treatment,nv,rc,rep2,n
+{it:Constrained},0,0,0,189
+{it:Constrained},1,0,0,16
+{it:Constrained},2,0,0,1
+{it:Constrained},4,1,0,2
+{it:Constrained},5,1,0,2
+{it:Flexible},0,0,0,160
+{it:Flexible},1,0,0,1
+{it:Flexible},5,1,0,1
+{it:Flexible},0,0,1,46
+{it:Flexible},1,1,1,2
+{it:Open},0,0,0,116
+{it:Open},2,0,0,1
+{it:Open},5,1,0,3
+{it:Open},0,0,1,86
+{it:Open},1,0,1,2
+{it:Open},5,1,1,2

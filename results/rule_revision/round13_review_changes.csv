@@ -1,0 +1,4 @@
+treatment,groups_changed,area,method,monitoring,fines,term,decision_rule,groups
+{it:Constrained},6,0,0,4,5,0,0,21
+{it:Flexible},12,4,3,9,2,3,2,21
+{it:Open},0,0,0,0,0,0,0,21

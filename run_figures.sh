@@ -21,6 +21,7 @@ FIGURES=(
     fig_field_trajectories
     fig_main_results
     fig_endgame_and_regimes
+    fig_revision_heatmap
 )
 
 if ! command -v Rscript >/dev/null 2>&1; then

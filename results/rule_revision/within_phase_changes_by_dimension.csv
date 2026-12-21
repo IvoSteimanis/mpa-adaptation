@@ -1,0 +1,4 @@
+treatment,group_rounds_changed,area,method,monitoring,fines,term,decision_rule
+{it:Constrained},4,0,0,4,1,0,0
+{it:Flexible},4,2,2,2,2,0,1
+{it:Open},4,0,0,2,2,0,1

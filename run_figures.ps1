@@ -24,7 +24,8 @@ $env:REPLICATION_ROOT = $root
 $figures = @(
     'fig_field_trajectories',
     'fig_main_results',
-    'fig_endgame_and_regimes'
+    'fig_endgame_and_regimes',
+    'fig_revision_heatmap'
 )
 
 # Resolve Rscript. PATH first; otherwise probe the standard Windows install

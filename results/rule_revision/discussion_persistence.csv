@@ -1,0 +1,5 @@
+treatment,persons,req_p1,req_p2,req_p3,p1_and_later,later_only,n_req1,n_req2,n_req3
+{it:Fixed},105,25,9,1,2,8,40,13,1
+{it:Constrained},105,24,5,1,2,4,34,7,2
+{it:Flexible},105,29,6,0,3,3,42,8,0
+{it:Open},105,23,8,0,4,4,33,9,0

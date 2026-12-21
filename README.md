@@ -23,7 +23,7 @@ From the `replication_package/` directory:
 # 1. Stata 16.1+: cleaning, estimation, SI tables and Stata figures, figure data
 . do run.do
 
-# 2. R 4.3+: main-text Figures 2-4 (reads results/figdata/ written by run.do)
+# 2. R 4.3+: main-text Figures 2-4 and SI Fig. S9 (reads results/figdata/ written by run.do)
 ./run_figures.sh            # Linux/macOS/Git Bash
 .\run_figures.ps1           # Windows PowerShell
 
@@ -47,7 +47,7 @@ python code/check_figures_distinct.py
 |---|---|---|
 | **Stata** | 16.1+ (tested on Stata 16 MP) | `version 16.1` is set in `run.do`. |
 | Stata packages | SSC | `estout`, `reghdfe`, `ftools`, `coefplot`, `grstyle`, `grc1leg`, `grc1leg2`, `balancetable`, `cibar`, `catplot`, `outreg`, `frmttable`. Installed by `run.do` if missing (internet needed on first run). |
-| **R** | 4.3+ | Main-text Figures 2-4. Packages: `dplyr`, `tidyr`, `readr`, `tibble`, `ggplot2`, `patchwork`, `scales`. |
+| **R** | 4.3+ | Main-text Figures 2-4 and SI Fig. S9. Packages: `dplyr`, `tidyr`, `readr`, `tibble`, `ggplot2`, `patchwork`, `scales`. |
 | **Python** | 3.9+ | `design_tables_from_source.py` (standard library only); `make_study_site_map.py` (`cartopy`, `matplotlib`). |
 | Disk | ~500 MB | |
 
@@ -72,9 +72,13 @@ replication_package/
 │   ├── 06b_manuscript_cis.do       95% CIs for every coefficient quoted in the text.
 │   ├── 06c_estimator_comparison.do SI Table S10.
 │   ├── 08_figure_data.do           CSV exports for the R figures (results/figdata/).
+│   ├── 09_rule_revision.do         Votes to change the rules, discussions, round-13 rule sets
+│   │                               (exploratory); figure data for SI Fig. S9.
 │   ├── fig_field_trajectories.R    Main Fig. 2.
 │   ├── fig_main_results.R          Main Fig. 3.
 │   ├── fig_endgame_and_regimes.R   Main Fig. 4.
+│   ├── fig_revision_heatmap.R      SI Fig. S9.
+│   ├── theme_ivo.R                 Figure theme and export helper sourced by the R scripts.
 │   ├── design_tables_from_source.py  SI Tables S1-S2 from the oTree parameters.
 │   ├── make_study_site_map.py      SI Fig. S1.
 │   ├── check_figures_distinct.py   Guards against duplicated figure exports.
@@ -94,6 +98,8 @@ replication_package/
     ├── si/figures/                 SI figures.
     ├── si/tables/tex/              SI table bodies (LaTeX fragments).
     ├── si/tables/                  rev_scalars.csv, rev_cis.csv and other scalar exports.
+    ├── rule_revision/              Aggregate counts behind SI Fig. S9 and the rule-revision
+    │                               numbers in the text (written by 09_rule_revision.do).
     └── figdata/                    CSVs read by the R figures.
 ```
 
@@ -146,7 +152,7 @@ Table bodies are in `results/si/tables/tex/`; captions and notes are in the SI d
 | S6 Area and gear choices by round | `05_suppl_analysis.do` | `fig_area_methods_over_rounds.png` |
 | S7 Composition of destructive extraction | `05_suppl_analysis.do` | `fig_choice4_byphase.png` |
 | S8 Rule changes and discussions | `05_suppl_analysis.do` | `fig_rule_adaptation_by_panel.png` |
-| S9 Rule revision by group | `05_suppl_analysis.do` | `fig_rule_inertia_game.png` |
+| S9 Rule revision by group | `09_rule_revision.do` → `fig_revision_heatmap.R` | `fig_revision_heatmap.png` |
 | S10 Peer punishment | `05_suppl_analysis.do` | `fig_punishment_descriptive.png` |
 
 ---

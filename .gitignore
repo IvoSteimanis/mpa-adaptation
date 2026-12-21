@@ -43,3 +43,10 @@ code/_backup_pre_tex_20260821/
 results/si/_scalars_pre_S7b.csv
 results/si/_tables_rtf_baseline_20260821/
 __run_*
+
+# ---------------------------------------------------------------------------
+# Local scratch: exploratory checks that are not part of the package.
+# ---------------------------------------------------------------------------
+code/explore_*
+results/exploratory/
+__pycache__/

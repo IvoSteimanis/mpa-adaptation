@@ -1,0 +1,5 @@
+treatment,groups,changed,only_up,only_down,mixed,up_r_mon,down_r_mon,up_r_fine,down_r_fine,up_r_area,down_r_area,up_r_eff,down_r_eff
+{it:Fixed},21,0,0,0,0,0,0,0,0,0,0,0,0
+{it:Constrained},21,6,3,3,0,3,1,2,3,0,0,0,0
+{it:Flexible},21,12,2,7,1,2,7,0,2,1,3,1,2
+{it:Open},21,0,0,0,0,0,0,0,0,0,0,0,0
